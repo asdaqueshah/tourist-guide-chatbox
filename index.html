@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Tour Guide</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #cffafe, #f0f9ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .app {
+    width: 460px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  .header {
+    background: #0ea5e9;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .header h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .content label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+  }
+
+  .content input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+  }
+
+  .content button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .content button:hover {
+    background: #0284c7;
+  }
+
+  .answer-box {
+    margin-top: 18px;
+    background: #f0f9ff;
+    border-left: 6px solid #0ea5e9;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #1e293b;
+    min-height: 80px;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h2>AI Tour Guide</h2>
+    <p>Your smart travel information assistant</p>
+  </div>
+
+  <div class="content">
+    <label>Ask about a city or tourist place</label>
+    <input id="userInput" placeholder="e.g. Tell me about Lahore">
+
+    <button onclick="getInfo()">Get Information</button>
+
+    <div class="answer-box" id="answer">
+      Ask a question to get travel information.
+    </div>
+  </div>
+
+  <div class="footer">Simulated AI tour guide</div>
+</div>
+
+<script>
+  function getInfo() {
+    const input = document.getElementById("userInput").value.toLowerCase();
+    const answer = document.getElementById("answer");
+
+    if (!input) {
+      answer.textContent = "Please enter a place name.";
+      return;
+    }
+
+
+let reply = "";
+
+if (input.includes("lahore")) {
+  reply =
+    "Lahore is a cultural city of Pakistan, famous for Badshahi Mosque, Lahore Fort, and vibrant food streets. It is known as the heart of Pakistan.";
+}
+else if (input.includes("islamabad")) {
+  reply =
+    "Islamabad is the capital of Pakistan, known for Faisal Mosque, Margalla Hills, and its clean and peaceful environment.";
+}
+else if (input.includes("karachi")) {
+  reply =
+    "Karachi is the largest city of Pakistan, known for Clifton Beach, Quaid-e-Azam Mausoleum, and its role as the economic hub of the country.";
+}
+else if (input.includes("multan")) {
+  reply =
+    "Multan is one of the oldest cities in Pakistan, famous for Sufi shrines, historical monuments, and traditional handicrafts.";
+}
+else if (input.includes("murree")) {
+  reply =
+    "Murree is a popular hill station in Pakistan, known for its cool weather, scenic views, and tourist attractions like Mall Road and Patriata.";
+}
+else if (input.includes("peshawar")) {
+  reply =
+    "Peshawar is a historic city of Pakistan, famous for Qissa Khwani Bazaar, traditional culture, and rich Pashtun heritage.";
+}
+else if (input.includes("paris")) {
+  reply =
+    "Paris is the capital of France and is famous for the Eiffel Tower, art museums like the Louvre, and its romantic atmosphere.";
+}
+else if (input.includes("london")) {
+  reply =
+    "London is a historic city in the United Kingdom, known for Big Ben, Buckingham Palace, and the River Thames.";
+}
+else if (input.includes("istanbul")) {
+  reply =
+    "Istanbul is a unique city in Turkey that connects Europe and Asia, famous for Hagia Sophia, Blue Mosque, and Ottoman history.";
+}
+else if (input.includes("dubai")) {
+  reply =
+    "Dubai is a modern city in the UAE, famous for Burj Khalifa, luxury shopping, and futuristic architecture.";
+}
+else if (input.includes("new york")) {
+  reply =
+    "New York is a major city in the USA, known for Times Square, Statue of Liberty, and its global cultural influence.";
+}
+else {
+  reply =
+    "This place is known for its tourist attractions, culture, and local traditions. Visitors enjoy exploring historical sites and local cuisine.";
+}
+
+    else {
+      reply =
+        "This place is known for its tourist attractions, culture, and local traditions. Visitors enjoy exploring historical sites and local cuisine.";
+    }
+
+    answer.textContent = reply;
+  }
+</script>
+
+</body>
+</html>
